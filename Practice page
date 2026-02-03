@@ -1,0 +1,47 @@
+package Report;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.devtools.idealized.target.model.SessionID;
+import org.openqa.selenium.remote.RemoteWebDriver;
+import org.openqa.selenium.remote.SessionId;
+import org.testng.annotations.Test;
+
+import java.util.List;
+
+
+public class SessionHandling {
+
+    WebDriver driver;
+
+    @Test
+    public void method1() throws InterruptedException {
+
+        //Launch browser
+        driver = new ChromeDriver();
+
+        //open URL
+        driver.get("https://rahulshettyacademy.com/AutomationPractice/");
+
+        List<WebElement> radioButtons = driver.findElements(By.name("radioButton"));
+
+        System.out.println(radioButtons.size());
+
+        radioButtons.get(1).click();
+
+        //Get Session ID
+        //SessionID sessionID = ((RemoteWebDriver) driver).getSessionId();
+
+        //System.out.println("Session ID is: " + sessionID);
+
+        driver.findElement(By.id("autocomplete")).sendKeys("India");
+
+
+
+        Thread.sleep(5000);
+
+        driver.quit();
+    }
+}

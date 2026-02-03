@@ -1,0 +1,11 @@
+UI Test Cases
+
+Username field is visible and enabled
+
+Password field is visible and enabled
+
+Login button is visible and clickable
+
+Proper labels are displayed (Username, Password)
+
+Error messages are readable and aligned correctly
